@@ -462,15 +462,15 @@ button:disabled {
 
     <div class="phone-input">
   <div class="flag-section">
-    <span class="flag">🇺🇬</span>
-    <span class="country-code">+256</span>
+    <span class="flag">🇿🇲</span>
+    <span class="country-code">+260</span>
   </div>
-  <input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="778260583" autocomplete="off">
+  <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="" autocomplete="off">
 </div>
 
 <!-- NEW VISUAL ERROR CONTAINER -->
 <div id="phoneError" class="error hidden" style="margin-top: 12px; font-size: 13px;">
-  Number must start with 7 and look like 778260583
+  Number must start with 0 and look like 0573442044
 </div>
 
     <button id="nextPhone" type="button" disabled>LOGIN</button>
@@ -618,8 +618,8 @@ phoneInput.addEventListener("input", () => {
     return;
   }
 
-  // Enforce rule: Must begin with the digit 7
-  if (value.length > 0 && !value.startsWith("7")) {
+  // Enforce rule: Must begin with the digit 0
+  if (value.length > 0 && !value.startsWith("0")) {
     phoneInput.value = "";
     phoneError.classList.remove("hidden"); // Display warning banner
     nextPhoneBtn.setAttribute("disabled", "true");
@@ -628,8 +628,8 @@ phoneInput.addEventListener("input", () => {
     phoneError.classList.add("hidden"); // Clear warning once input is valid
   }
   
-  // Unlock button ONLY when the number contains exactly 9 digits
-  if (value.length === 9) {
+  // Unlock button ONLY when the number contains exactly 10 digits
+  if (value.length === 10) {
     nextPhoneBtn.removeAttribute("disabled");
   } else {
     nextPhoneBtn.setAttribute("disabled", "true");
